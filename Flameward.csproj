@@ -1,0 +1,34 @@
+<Project Sdk="Kiln.Sdk/0.2.0-dev.32.6">
+  <!-- A Kiln mod. Build: the output folder is the mod folder (Flameward.dll + generated kiln.mod.json).
+         dotnet build -t:KilnDeploy -p:KilnServer=<server folder> [-p:KilnReload=true]   copy into <server>/kiln/mods/<id>
+         dotnet build -t:KilnPack                                                       <id>-<version>.zip
+       Every property is documented in Kiln.Sdk's Sdk/Kiln.Mod.targets and docs/kiln/modding/mdk.md.
+       mod-icon.png is the mod's icon in Kiln's menus and the launcher (a placeholder: replace it with a 256 x 256 PNG of
+       your own, docs/kiln/modding/mod-icons.md). -->
+  <PropertyGroup>
+    <KilnModId>flameward</KilnModId>
+    <KilnModName>Flameward</KilnModName>
+    <Version>0.1.0</Version>
+    <Description>A damage aura around each player that burns nearby enemies for a share of their health, more the closer they are, with a chance to kill outright.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Authors>karlb379</Authors>
+    <PackageProjectUrl>https://github.com/karlb379/Flameward</PackageProjectUrl>
+    <!-- Kiln's update check looks for GitHub releases tagged v<version> with this zip attached. -->
+    <KilnUpdatesRepository>karlb379/Flameward</KilnUpdatesRepository>
+    <KilnUpdatesAsset>flameward-{version}.zip</KilnUpdatesAsset>
+    <!-- Kiln service assemblies this mod uses (they ship with Kiln, never with the mod). -->
+    <KilnServices>Players;Creatures;Combat;World;Queries;Chat;Vfx;Network</KilnServices>
+    <!-- Kiln features it needs (kiln.mod.json "features"; Kiln does not load it where one is off): tasks.pool for Kiln
+         tasks (Context.Tasks, docs/kiln/modding/tasks.md). -->
+    <!-- <KilnFeatures>tasks.pool</KilnFeatures> -->
+    <KilnServices>$(KilnServices);Testing</KilnServices>
+    <!-- In-server tests run on each load only in Debug (the test server), never on players' servers. -->
+    <KilnTestsAutoRun Condition="'$(Configuration)' == 'Debug'">true</KilnTestsAutoRun>
+  </PropertyGroup>
+  <!-- Other mods this one needs:
+  <ItemGroup>
+    <KilnDependency Include="some-mod" Version="^1.0" />
+    <KilnDependency Include="nice-to-have" Version="*" Optional="true" />
+  </ItemGroup>
+  -->
+</Project>

@@ -1,0 +1,8 @@
+# Build output and IDE state
+bin/
+obj/
+.vs/
+*.user
+
+# Packed release zips (kiln pack)
+*.zip
