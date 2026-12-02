@@ -20,7 +20,9 @@ included. On a server, players who join don't need to install anything.
 
 ## Install
 
-Add the release zip to the Kiln launcher's library, or unzip it into `<server>/kiln/mods/`.
+Download it from the [GitHub releases](https://github.com/karlb379/Flameward/releases) or from
+[Nexus Mods](https://www.nexusmods.com/enshrouded/mods/470). Add the zip to the Kiln launcher's
+library, or unzip it into `<server>/kiln/mods/`.
 Needs Kiln 0.2.0-dev.32.3 or newer.
 
 ## Configuration
