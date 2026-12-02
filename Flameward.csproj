@@ -16,6 +16,8 @@
     <!-- Kiln's update check looks for GitHub releases tagged v<version> with this zip attached. -->
     <KilnUpdatesRepository>karlb379/Flameward</KilnUpdatesRepository>
     <KilnUpdatesAsset>flameward-{version}.zip</KilnUpdatesAsset>
+    <!-- Release zips carry no debug symbols (kiln publish refuses a .pdb). -->
+    <KilnPackExclude>*.pdb</KilnPackExclude>
     <!-- Kiln service assemblies this mod uses (they ship with Kiln, never with the mod). -->
     <KilnServices>Players;Creatures;Combat;World;Queries;Chat;Vfx;Network</KilnServices>
     <!-- Kiln features it needs (kiln.mod.json "features"; Kiln does not load it where one is off): tasks.pool for Kiln

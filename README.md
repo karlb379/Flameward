@@ -3,7 +3,10 @@
 A server-side [Kiln](https://github.com/frostdev-ops/kiln) mod for Enshrouded. Each player carries
 a burning aura: enemies inside it take a share of their health as damage every second, more the
 closer they are, and any pulse can roll a critical hit that kills them outright. Hostile enemies
-only by default; wildlife and bosses can be switched on. Players don't need to install anything.
+only by default; wildlife and bosses can be switched on.
+
+It works on dedicated servers and in worlds you play or host from your own game, single player
+included. On a server, players who join don't need to install anything.
 
 ## How it works
 
