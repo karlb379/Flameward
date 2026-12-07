@@ -8,7 +8,7 @@
   <PropertyGroup>
     <KilnModId>flameward</KilnModId>
     <KilnModName>Flameward</KilnModName>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Description>A damage aura around each player that burns nearby enemies for a share of their health, more the closer they are, with a chance to kill outright.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Authors>karlb379</Authors>

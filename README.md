@@ -52,19 +52,38 @@ Text chat must be on (`enableTextChat` in `enshrouded_server.json`).
 - `/flameward`: shows the current settings.
 - `/flameward show`: draws the aura's reach around you in flames for about 10 seconds. Only
   players running Kiln can see it. Players who aren't admins can use it once a minute.
+- `/flameward set <setting> <value>` (admins): changes a setting, for example
+  `/flameward set radius 12` or `/flameward set affectBosses on`. It is saved to
+  `flameward.json` and applies at once. A value outside the setting's range is refused.
+- `/flameward reset <setting>` or `/flameward reset all` (admins): puts settings back to their
+  defaults and saves them.
+
+For admins, `/flameward` also lists the setting names.
 
 ## Building from source
 
 You need the .NET 10 SDK and the Kiln MDK for the Kiln version you build against (the `Kiln.Sdk`,
 `Kiln.Api` and `Kiln.TestKit` packages and the `kiln` command, from the
 [Kiln releases](https://github.com/frostdev-ops/kiln/releases)). The packages come from a local
-folder, not nuget.org: point NuGet at it with a `nuget.config` next to the project or above it:
+folder, not nuget.org: point NuGet at it with a `nuget.config` next to the project or above it.
+Those package names aren't registered on nuget.org, so the mapping below makes sure `Kiln.*` only
+ever comes from your local feed, never from a package someone else uploads under that name:
 
 ```xml
 <configuration>
   <packageSources>
+    <clear />
     <add key="kiln-local" value="path\to\the\MDK\feed" />
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
   </packageSources>
+  <packageSourceMapping>
+    <packageSource key="kiln-local">
+      <package pattern="Kiln.*" />
+    </packageSource>
+    <packageSource key="nuget.org">
+      <package pattern="*" />
+    </packageSource>
+  </packageSourceMapping>
 </configuration>
 ```
 
